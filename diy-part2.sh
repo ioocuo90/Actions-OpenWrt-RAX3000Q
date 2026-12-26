@@ -25,5 +25,14 @@ DIYPKG
 #   go: ../../go.mod requires go >= 1.26.0 (running go 1.25.14; GOTOOLCHAIN=local)
 # 这里把 golang 包换成 1.26 分支（分支已存在，Go 1.26.12）
 rm -rf feeds/packages/lang/golang
-git clone -q -b 1.26 https://github.com/kenzok8/golang feeds/packages/lang/golang
+git clone -q -b 1.27 https://github.com/kenzok8/golang feeds/packages/lang/golang
+# 修复2：21.02 源自带的 tailscale 1.32.3 依赖 2022 版 gvisor，新版 Go 下 pkg/gohacks 被 build 约束全部排除
+#   build constraints exclude all Go files in .../gvisor@.../pkg/gohacks
+# 换成 immortalwrt/packages master 的 tailscale 1.106.5（要求 go >= 1.27.4，与上面的 1.27 分支对应）
+rm -rf feeds/packages/net/tailscale
+wget -r --no-parent https://cdn.jsdelivr.net/gh/immortalwrt/packages@master/net/tailscale/
+cp -rf cdn.jsdelivr.net/gh/immortalwrt/packages@master/net/tailscale feeds/packages/net/tailscale/
+rm -rf cdn.jsdelivr.net
+find feeds/packages/net/tailscale -name index.html -exec rm {} \;
+
 
